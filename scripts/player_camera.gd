@@ -17,6 +17,7 @@ var starting_limit_right:int
 var starting_limit_top:int
 var starting_limit_bottom:int
 var ActiveCameraZones:Array[Area2D] = []
+var CurrentActiveCameraZone:Area2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#SignalBus.Respawn.connect(Respawn)
@@ -34,6 +35,8 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
+	queue_redraw()
+	
 	
 	var x_ratio = clampf(player.velocity.x / max_velocity.x, -1.0, 1.0)
 	var y_ratio = clampf(player.velocity.y / max_velocity.y, -1.0, 1.0)
@@ -85,15 +88,36 @@ func _process(delta: float) -> void:
 	# ACZC = Active_CameraZoneCollider
 	# GET THE TOP, BOTTOM, LEFT, RIGHT of the Active_CameraZoneCollider
 	var ACZC_extents = Active_CameraZoneCollider.shape.size / 2
-	var ACZC_left = Active_CameraZoneCollider.global_position.x - ACZC_extents.x
-	var ACZC_right = Active_CameraZoneCollider.global_position.x + ACZC_extents.x
-	var ACZC_top = Active_CameraZoneCollider.global_position.y  - ACZC_extents.y
-	var ACZC_bottom = Active_CameraZoneCollider.global_position.y + ACZC_extents.y
+	var ACZC_left:float = Active_CameraZoneCollider.global_position.x - ACZC_extents.x
+	var ACZC_right:float = Active_CameraZoneCollider.global_position.x + ACZC_extents.x
+	var ACZC_top:float = Active_CameraZoneCollider.global_position.y  - ACZC_extents.y
+	var ACZC_bottom:float = Active_CameraZoneCollider.global_position.y + ACZC_extents.y
 	
-	limit_left = ACZC_left
-	limit_right = ACZC_right
-	limit_top = ACZC_top
-	limit_bottom = ACZC_bottom
+	
+	
+	# get X change and Y change
+	var Y_change_top:float = abs(limit_top - ACZC_top)
+	var Y_change_bottom:float = abs(limit_bottom - ACZC_bottom)
+	var X_change_left:float = abs(limit_left - ACZC_left)
+	var X_change_right:float = abs(limit_right - ACZC_right)
+	
+	if CurrentActiveCameraZone == null:
+		CurrentActiveCameraZone = ActiveCameraZones[0]
+		limit_left = ACZC_left
+		limit_right = ACZC_right
+		limit_top = ACZC_top
+		limit_bottom = ACZC_bottom
+	
+	if CurrentActiveCameraZone != ActiveCameraZones[0]:
+		# Active camera zone has changed, tween the limit
+		Set_Camera_Limit(ACZC_top, ACZC_bottom, ACZC_left, ACZC_right,\
+		Y_change_top, Y_change_bottom, X_change_left, X_change_right)
+		CurrentActiveCameraZone = ActiveCameraZones[0]
+	
+	#if not limit_top == ACZC_top and limit_bottom == ACZC_bottom\
+	   #and limit_left == ACZC_left and limit_right == ACZC_right:
+		## Tween the limits to match them
+		#Set_Camera_Limit(ACZC_top, ACZC_bottom, ACZC_left, ACZC_right)
 	
 	# get half screen length... UNFINISHED
 	#var half_screen_length = get_viewport().get_visible_rects().size / 2
@@ -118,6 +142,34 @@ func Remove_Active_CameraZone(zone:Area2D):
 	ActiveCameraZones.erase(zone)
 	ActiveCameraZones.sort_custom(Sort_Active_CameraZone)
 
+
+
+func  Set_Camera_Limit(target_top:float, target_bottom:float,\
+ target_left:float, target_right:float,\
+	Y_change_top:float, Y_change_bottom:float,\
+	X_change_left:float, X_change_right:float):
+	
+	var X_tween_multiplyer:float = 1.0
+	var Y_tween_multiplyer:float = 1.0
+	
+	if Y_change_top + Y_change_bottom > X_change_left + X_change_right:
+		X_tween_multiplyer = (X_change_left + X_change_right)/(Y_change_top + Y_change_bottom)
+	elif X_change_left + X_change_right > Y_change_top + Y_change_bottom:
+		Y_tween_multiplyer = (Y_change_top + Y_change_bottom)/(X_change_left + X_change_right)
+	
+	
+	var camera_tween:Tween = self.create_tween()
+	camera_tween.tween_property(self, "limit_top", target_top, 1*Y_tween_multiplyer)
+	camera_tween.parallel().tween_property(self, "limit_bottom", target_bottom, 1*Y_tween_multiplyer)
+	camera_tween.parallel().tween_property(self, "limit_left", target_left, 1*X_tween_multiplyer)
+	camera_tween.parallel().tween_property(self, "limit_right", target_right, 1*X_tween_multiplyer)
+
+
+func _draw() -> void:
+	draw_line(to_global(Vector2(limit_left, limit_top)), to_global(Vector2(limit_left, limit_bottom)), "RED")
+	draw_line(to_global(Vector2(limit_right, limit_top)), to_global(Vector2(limit_right, limit_bottom)), "RED")
+	draw_line(to_global(Vector2(limit_left, limit_top)), to_global(Vector2(limit_right, limit_top)), "RED")
+	draw_line(to_global(Vector2(limit_left, limit_bottom)), to_global(Vector2(limit_right, limit_bottom)), "RED")
 	
 #func Set_camera_limit(zone_rect:Rect2i):
 	#
@@ -154,4 +206,3 @@ func Remove_Active_CameraZone(zone:Area2D):
 		#limit_right = starting_limit_right
 		#limit_top = starting_limit_top
 		#limit_bottom = starting_limit_bottom
-	
