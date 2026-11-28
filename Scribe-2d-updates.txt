@@ -215,8 +215,9 @@ Now we use CameraLimitZone's global position to get the camera limits and set th
 Added a CameraNode to put the camera in for me to utilize the local positions as offset
 Added Collision layer 12 for camera limits
 Shrinked the pressure plate Area2d to not touch the bottom as it was being activated with the tilemap
-
-# Current Commit:
 wrote a bad code to try to draw outline of the camera limits.. idk why
 Specified ActiveCameraLimit left right top bottom values to be a float
 Working towards making the camera tween smoother
+
+# Current Commit:
+Changed the Display Server to use Wayland

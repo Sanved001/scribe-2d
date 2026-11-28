@@ -29,6 +29,7 @@ BgmManager="*uid://chl1st8qrmqvw"
 [display]
 
 window/stretch/mode="canvas_items"
+display_server/driver.linuxbsd="wayland"
 
 [input]
 
