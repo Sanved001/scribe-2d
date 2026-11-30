@@ -35,7 +35,7 @@ func _ready() -> void:
 	
 
 func _process(delta: float) -> void:
-	queue_redraw()
+	#queue_redraw()
 	
 	
 	var x_ratio = clampf(player.velocity.x / max_velocity.x, -1.0, 1.0)
@@ -165,11 +165,11 @@ func  Set_Camera_Limit(target_top:float, target_bottom:float,\
 	camera_tween.parallel().tween_property(self, "limit_right", target_right, 1*X_tween_multiplyer)
 
 
-func _draw() -> void:
-	draw_line(to_global(Vector2(limit_left, limit_top)), to_global(Vector2(limit_left, limit_bottom)), "RED")
-	draw_line(to_global(Vector2(limit_right, limit_top)), to_global(Vector2(limit_right, limit_bottom)), "RED")
-	draw_line(to_global(Vector2(limit_left, limit_top)), to_global(Vector2(limit_right, limit_top)), "RED")
-	draw_line(to_global(Vector2(limit_left, limit_bottom)), to_global(Vector2(limit_right, limit_bottom)), "RED")
+#func _draw() -> void:
+	#draw_line(Vector2(limit_left, limit_top), Vector2(limit_left, limit_bottom), "RED")
+	#draw_line(Vector2(limit_right, limit_top), Vector2(limit_right, limit_bottom), "RED")
+	#draw_line(Vector2(limit_left, limit_top), Vector2(limit_right, limit_top), "RED")
+	#draw_line(Vector2(limit_left, limit_bottom), Vector2(limit_right, limit_bottom), "RED")
 	
 #func Set_camera_limit(zone_rect:Rect2i):
 	#

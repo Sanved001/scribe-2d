@@ -1,8 +1,8 @@
 # scribe-2d
 
 ## Socials
-Discord: [Discord](https://discord.gg/fhyQMpRUWV)
-If the above link dosen't work copy paste this in your browser: https://discord.gg/fhyQMpRUWV
+Discord: [Discord](https://discord.gg/6d59BDuGV4)
+If the above link dosen't work copy paste this in your browser: https://discord.gg/6d59BDuGV4
 
 ## Installation:
 ### 1. Hassle Free Installation: 

@@ -218,6 +218,8 @@ Shrinked the pressure plate Area2d to not touch the bottom as it was being activ
 wrote a bad code to try to draw outline of the camera limits.. idk why
 Specified ActiveCameraLimit left right top bottom values to be a float
 Working towards making the camera tween smoother
+Changed the Display Server to use Wayland
 
 # Current Commit:
-Changed the Display Server to use Wayland
+Updated README with new Discord invite link
+Removed the drawing code from player camera
