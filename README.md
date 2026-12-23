@@ -65,10 +65,7 @@ And you are Done!
 -  You are explicitly permitted to download, run, compile, and modify this project locally within the Godot Engine for personal, educational, or testing purposes.
 
 
-- You may distribute your modifications or additions (such as custom scripts, mechanics, or features) to others, provided that your distribution is shared strictly as a **fork or modification** of this project, credits the original repository, and remains entirely **non-commercial** (free).
-
-
-- You may **not** under any circumstances re-upload, bundle, or distribute the source code or compiled binaries of this game to platforms like Steam, Itch, or any app store as a standalone product.
+- You may **not** under any circumstances re-upload, bundle, or redistribute the assets (whether modified or not) source code or compiled binaries of this game to any platform (Steam, Itch, or any app store) or use GitHub forks for anything other than submitting Pull Requests to this repository.
 
 ### Disclaimer of Warranty & Limitations of Liability
 
