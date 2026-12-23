@@ -219,7 +219,8 @@ wrote a bad code to try to draw outline of the camera limits.. idk why
 Specified ActiveCameraLimit left right top bottom values to be a float
 Working towards making the camera tween smoother
 Changed the Display Server to use Wayland
-
-# Current Commit:
 Updated README with new Discord invite link
 Removed the drawing code from player camera
+
+# Current Commit:
+Upgraded Project to 4.8
