@@ -11,7 +11,7 @@ script = ExtResource("1_4vbie")
 [node name="CameraLimitZoneCollider" type="CollisionShape2D" parent="." unique_id=569729685]
 shape = SubResource("RectangleShape2D_7b57l")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1260353949]
+[node name="CameraWaypoints" type="Node2D" parent="." unique_id=1260353949]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

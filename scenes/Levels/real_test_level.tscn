@@ -187,6 +187,8 @@ script = ExtResource("7_5gr7r")
 position = Vector2(32, -27)
 shape = SubResource("RectangleShape2D_5gr7r")
 
+[node name="CameraWaypoints" type="Node2D" parent="CameraLimitZones/CameraLimitZone" unique_id=56485359]
+
 [node name="CameraLimitZone2" type="Area2D" parent="CameraLimitZones" unique_id=739440293]
 position = Vector2(360, -139)
 collision_layer = 2048
@@ -195,6 +197,8 @@ script = ExtResource("7_5gr7r")
 [node name="CameraLimitZoneCollider" type="CollisionShape2D" parent="CameraLimitZones/CameraLimitZone2" unique_id=1023490614]
 position = Vector2(11, -31.5)
 shape = SubResource("RectangleShape2D_ufmjp")
+
+[node name="CameraWaypoints" type="Node2D" parent="CameraLimitZones/CameraLimitZone2" unique_id=61590318]
 
 [node name="CameraLimitZone3" type="Area2D" parent="CameraLimitZones" unique_id=1039607566]
 position = Vector2(47, -18)
@@ -205,6 +209,8 @@ script = ExtResource("7_5gr7r")
 position = Vector2(9, 1)
 shape = SubResource("RectangleShape2D_nxm2v")
 
+[node name="CameraWaypoints" type="Node2D" parent="CameraLimitZones/CameraLimitZone3" unique_id=562794862]
+
 [node name="CameraLimitZone4" type="Area2D" parent="CameraLimitZones" unique_id=1541223548]
 position = Vector2(590, -314)
 collision_layer = 2048
@@ -214,6 +220,8 @@ script = ExtResource("7_5gr7r")
 position = Vector2(21, 0)
 shape = SubResource("RectangleShape2D_pmiui")
 
+[node name="CameraWaypoints" type="Node2D" parent="CameraLimitZones/CameraLimitZone4" unique_id=1282208519]
+
 [node name="CameraLimitZone5" type="Area2D" parent="CameraLimitZones" unique_id=1477641328]
 position = Vector2(-210, -297)
 collision_layer = 2048
@@ -222,6 +230,8 @@ script = ExtResource("7_5gr7r")
 [node name="CameraLimitZoneCollider" type="CollisionShape2D" parent="CameraLimitZones/CameraLimitZone5" unique_id=2024932311]
 position = Vector2(-39, 1)
 shape = SubResource("RectangleShape2D_uya5r")
+
+[node name="CameraWaypoints" type="Node2D" parent="CameraLimitZones/CameraLimitZone5" unique_id=1155829020]
 
 [connection signal="body_entered" from="CameraLimitZones/CameraLimitZone" to="CameraLimitZones/CameraLimitZone" method="_on_body_entered"]
 [connection signal="body_exited" from="CameraLimitZones/CameraLimitZone" to="CameraLimitZones/CameraLimitZone" method="_on_body_exited"]
