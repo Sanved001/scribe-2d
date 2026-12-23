@@ -7,6 +7,10 @@ extends Camera2D
 @export var lookahead_distance_x:float = 100
 @export var lookahead_distance_y:float = 300
 
+
+@onready var camera_waypoints: Node2D = $CameraWaypoints
+
+
 var max_velocity = Vector2(200, 300)
 var target_offset: Vector2 = Vector2.ZERO
 
@@ -148,6 +152,14 @@ func  Set_Camera_Limit(target_top:float, target_bottom:float,\
  target_left:float, target_right:float,\
 	Y_change_top:float, Y_change_bottom:float,\
 	X_change_left:float, X_change_right:float):
+	
+	# Push Camera To Waypoint Start
+	var camera_watpoints_children:Array[Node] = camera_waypoints.get_children()
+	# Tell the camera to move to the waypoint here
+	
+	# Push Camera To Waypoint End
+	
+	
 	
 	var X_tween_multiplyer:float = 1.0
 	var Y_tween_multiplyer:float = 1.0
