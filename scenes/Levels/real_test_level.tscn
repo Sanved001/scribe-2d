@@ -200,6 +200,12 @@ shape = SubResource("RectangleShape2D_ufmjp")
 
 [node name="CameraWaypoints" type="Node2D" parent="CameraLimitZones/CameraLimitZone2" unique_id=61590318]
 
+[node name="Waypoint1" type="Node2D" parent="CameraLimitZones/CameraLimitZone2/CameraWaypoints" unique_id=590918528]
+position = Vector2(13, 139)
+
+[node name="Waypoint2" type="Node2D" parent="CameraLimitZones/CameraLimitZone2/CameraWaypoints" unique_id=698847435]
+position = Vector2(13, -117)
+
 [node name="CameraLimitZone3" type="Area2D" parent="CameraLimitZones" unique_id=1039607566]
 position = Vector2(47, -18)
 collision_layer = 2048
@@ -232,6 +238,12 @@ position = Vector2(-39, 1)
 shape = SubResource("RectangleShape2D_uya5r")
 
 [node name="CameraWaypoints" type="Node2D" parent="CameraLimitZones/CameraLimitZone5" unique_id=1155829020]
+
+[node name="Node2D" type="Node2D" parent="CameraLimitZones/CameraLimitZone5/CameraWaypoints" unique_id=895199202]
+position = Vector2(290, 14)
+
+[node name="Node2D2" type="Node2D" parent="CameraLimitZones/CameraLimitZone5/CameraWaypoints" unique_id=77915990]
+position = Vector2(-421, 20)
 
 [connection signal="body_entered" from="CameraLimitZones/CameraLimitZone" to="CameraLimitZones/CameraLimitZone" method="_on_body_entered"]
 [connection signal="body_exited" from="CameraLimitZones/CameraLimitZone" to="CameraLimitZones/CameraLimitZone" method="_on_body_exited"]

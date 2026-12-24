@@ -223,6 +223,7 @@ Updated README with new Discord invite link
 Removed the drawing code from player camera
 Upgraded Project to 4.8
 Added CameraWaypoints
+Progress on CameraWaypoints
 
 # Current Commit:
 Progress on CameraWaypoints

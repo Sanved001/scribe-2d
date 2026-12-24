@@ -8,8 +8,6 @@ extends Camera2D
 @export var lookahead_distance_y:float = 300
 
 
-@onready var camera_waypoints: Node2D = $CameraWaypoints
-
 
 var max_velocity = Vector2(200, 300)
 var target_offset: Vector2 = Vector2.ZERO
@@ -22,6 +20,7 @@ var starting_limit_top:int
 var starting_limit_bottom:int
 var ActiveCameraZones:Array[Area2D] = []
 var CurrentActiveCameraZone:Area2D
+var camera_waypoints: Node2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#SignalBus.Respawn.connect(Respawn)
@@ -51,9 +50,9 @@ func _process(delta: float) -> void:
 
 	#offset = offset.lerp(target_offset, fps_independent_weight)
 	#offset.y = min(offset.y, lookahead_distance_y)
-	
-	position = position.lerp(target_offset, fps_independent_weight)
-	position.y = min(position.y, lookahead_distance_y)
+	if lookahead_camera_enabled:
+		position = position.lerp(target_offset, fps_independent_weight)
+		position.y = min(position.y, lookahead_distance_y)
 	
 	
 	
@@ -89,6 +88,9 @@ func _process(delta: float) -> void:
 		if i is CollisionShape2D:
 			Active_CameraZoneCollider = i
 	
+	# Get Camera Waypoints
+	camera_waypoints = ActiveCameraZones[0].get_node('CameraWaypoints')
+
 	# ACZC = Active_CameraZoneCollider
 	# GET THE TOP, BOTTOM, LEFT, RIGHT of the Active_CameraZoneCollider
 	var ACZC_extents = Active_CameraZoneCollider.shape.size / 2
@@ -154,8 +156,46 @@ func  Set_Camera_Limit(target_top:float, target_bottom:float,\
 	X_change_left:float, X_change_right:float):
 	
 	# Push Camera To Waypoint Start
-	var camera_watpoints_children:Array[Node] = camera_waypoints.get_children()
-	# Tell the camera to move to the waypoint here
+	var camera_waypoints_children:Array[Node] = camera_waypoints.get_children()
+	
+	# If there are no waypoints, skip the waypoint push
+	if not camera_waypoints_children.size() == 0:
+		
+		# Apply the distance formula to get the closest waypoint!
+		# (the math I studied in school is finally getting used.. yay!)
+		
+		# REPLACE TS WITH Euclidean distance and vector2.distance_squared_to()
+		var nearest_waypoint:Node2D = null
+		var nearest_waypoint_distance:float = 99999999999.0
+		for waypoint:Node2D in camera_waypoints_children:
+			var waypoint_distance:float = sqrt(\
+			(global_position.x - waypoint.global_position.x)\
+			*(global_position.x - waypoint.global_position.x)\
+			+(global_position.y - waypoint.global_position.y)\
+			*(global_position.y - waypoint.global_position.y))
+			
+			if nearest_waypoint == null:
+				nearest_waypoint = waypoint
+				nearest_waypoint_distance = waypoint_distance
+			else:
+				if waypoint_distance < nearest_waypoint_distance:
+					nearest_waypoint = waypoint
+					nearest_waypoint_distance = waypoint_distance
+		
+		lookahead_camera_enabled = false
+		
+		
+		# get a normalised vector to nearest waypoins
+		#var nearest_waypoint_vector:Vector2 = nearest_waypoint.global_position\
+		#- global_position
+		var nearest_waypoint_vector:Vector2 = to_local(nearest_waypoint.global_position)\
+		- position
+		var normalized_nearest_waypoint_vector:Vector2 = nearest_waypoint_vector.normalized()
+		var waypoint_target_offset = normalized_nearest_waypoint_vector * nearest_waypoint_distance
+		var waypoint_tween:Tween = self.create_tween()
+		#waypoint_tween.tween_property(self, "global_position", nearest_waypoint.global_position, 0.5)
+		waypoint_tween.tween_property(self, "offset", waypoint_target_offset, 0.5)
+		await waypoint_tween.finished
 	
 	# Push Camera To Waypoint End
 	
@@ -175,7 +215,13 @@ func  Set_Camera_Limit(target_top:float, target_bottom:float,\
 	camera_tween.parallel().tween_property(self, "limit_bottom", target_bottom, 1*Y_tween_multiplyer)
 	camera_tween.parallel().tween_property(self, "limit_left", target_left, 1*X_tween_multiplyer)
 	camera_tween.parallel().tween_property(self, "limit_right", target_right, 1*X_tween_multiplyer)
-
+	
+	camera_tween.finished.connect(_on_camera_tween_finished)
+func _on_camera_tween_finished():
+	var offset_tween:Tween = self.create_tween()
+	offset_tween.tween_property(self, "offset", Vector2(0,0), 0.5)
+	await offset_tween.finished
+	lookahead_camera_enabled = true
 
 #func _draw() -> void:
 	#draw_line(Vector2(limit_left, limit_top), Vector2(limit_left, limit_bottom), "RED")
