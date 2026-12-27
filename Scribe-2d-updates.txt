@@ -57,9 +57,6 @@ The crate push and pull mechanic is now complete
 Fixed an bug where if you were interacting with an character while moving and holding a crate the crate will keep moving
 Fixed an bug where if you interacted with an character while moving you keep moving
 Fixed an bug with the new bugfix that you coulden't dash after talking to yuri
-
-# Current Version:
-	
 Bug Fix: Fixed abug with the crate push and pull mechanic where the camera will fall down when you move into an wall while pulling an box
 Bug Fixes: Adjusted the timer on the dialog_ui_is_busy function in player.gd
 Added Pressure Plates
@@ -109,6 +106,9 @@ a bit of code cleanup
 Update TODO.md
 Changed koyote jump timer from 0.1 sec to 0.2 sec
 Update TODO.md
+
+# Current Version:
+
 Added a new checkpoint label
 removed the change scene trigger in last commit
 changed the Test_Level
@@ -147,9 +147,86 @@ made the camera move less
 added head nudge so player dosent barely hit ceilling
 added lodgeclimb so if player barely fails making it up a platform we help him
 Entire movement system overhaul, unclimbable walls in progress
-
-# Current Commit:
 Made Certian walls non-climbable
 Increased Jump Velocity
 Update TODO.md
 Added Jump Buffering to Wall Climbs
+Changed the is is_dialog_ui_busy_reset_timer to 0.1 Sec; it was 0.01 Sec causing an bug
+Changed Renderer to gl_compatability
+Changed the keybinds, now change plane is V and interact is F
+Changed Texts in the game
+Update TODO.md
+Upgraded project files
+Changed Dialog key for Yuri from "try_pressing_F" to "try_pressing_V"
+Added A camera director script and scene
+Added a RealTestLevel 
+Adding a Debug method to Main Menu
+turned off collide from inside for the headnudge and ledgehop raucasts
+changed collision layers for player in testlevel to include layer 1 and 2 both
+Changed the level loded on start game to real_test_level
+Moved player to the main game scene
+set BGM volume to +1.0db
+Progress on real_test_level
+Changed Moving Door's collision shape to rectangle
+Added an Stay Pressed value in Pressure plates
+Added a new BGM
+Updated TODO.md to add credits
+Changed Player's jump velocity
+Fixed Node Name Clashes For the moving door in level_0
+Fixed the Spelling error in "https" in README
+Removed doors from level_0 in hopes of fixing something else
+Fixed the door moving up when loading into godot
+Reset Door Position
+Removed a duplicate line in player.gd
+Removed the debug input check in player.gd
+Changes to real test level
+camera director zone rework in progress
+added a debug menu to the  game
+added 2 new signals
+added a crosshair in the game enabled by the debug menu
+Added Camera Limit Zones
+Added New Signals to SignalBus
+Added two functions to modify camera limits in player_camera.gd
+Changed pressure plates signals from area entered/exited to body exited/entered
+Added Theory For Keeping the Camera in Bounds
+Git Restore to before the camera logic
+Now Tweening the camera limits instead of setting them abruptly (needs rework)
+Added A respawn button in Debug Settings
+Removed A rogue line in player.gd
+BugFix: Solved a bug where the player could coyote jump even after the window has passed
+The current version was at the wrong place in this file
+Remved a debug statement from player.gd
+Removed 2 Signals
+Now moving to a ActiveCameraZone system
+Reworking the camera system
+Removed the extra part in Real Test Level
+Added A way to toggle VSync
+Added A FPS Counter
+Added A zone_priority export to the camera limit zone 
+changed Array name from ActiveCameraZone to ActiveCameraZones in playercamera.gd
+Progress towards camera boundaries and it is still UNFINISHED
+Update README.md
+Progress towards camera boundaries
+Added a new signal to signalbus to remove a zone from active camera zones
+added a remove active camerazone function to player_camera.gd
+Increased lookahead distance
+Now instead of the offset the camera's local position is modified
+Now we use CameraLimitZone's global position to get the camera limits and set them using that
+Added a CameraNode to put the camera in for me to utilize the local positions as offset
+Added Collision layer 12 for camera limits
+Shrinked the pressure plate Area2d to not touch the bottom as it was being activated with the tilemap
+wrote a bad code to try to draw outline of the camera limits.. idk why
+Specified ActiveCameraLimit left right top bottom values to be a float
+Working towards making the camera tween smoother
+Changed the Display Server to use Wayland
+Updated README with new Discord invite link
+Removed the drawing code from player camera
+Upgraded Project to 4.8
+Added CameraWaypoints
+Progress on CameraWaypoints
+Progress on CameraWaypoints
+
+# Current Commit:
+Changed the Camera Logic
+Added A secret room
+Gave up on camera

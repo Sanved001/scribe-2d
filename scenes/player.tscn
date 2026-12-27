@@ -272,7 +272,7 @@ Wall_Climb_RayCast2D2 = NodePath("Wall_Climb_RayCast2D2")
 Interaction_raycast = NodePath("Interaction RayCast")
 Interaction_Zone = NodePath("Interaction Zone Piviot/Interaction Zone")
 Interaction_Zone_Piviot = NodePath("Interaction Zone Piviot")
-player_camera = NodePath("PlayerCamera")
+player_camera = NodePath("CameraNode/PlayerCamera")
 
 [node name="player" type="Sprite2D" parent="." unique_id=563086844]
 material = SubResource("ShaderMaterial_qlg0r")
@@ -344,7 +344,10 @@ script = ExtResource("6_tuyoq")
 position = Vector2(6, -11)
 shape = SubResource("RectangleShape2D_7b57l")
 
-[node name="PlayerCamera" type="Camera2D" parent="." unique_id=2039827016 node_paths=PackedStringArray("player")]
+[node name="CameraNode" type="Node2D" parent="." unique_id=878372485]
+position = Vector2(0, -23)
+
+[node name="PlayerCamera" type="Camera2D" parent="CameraNode" unique_id=2039827016 node_paths=PackedStringArray("player")]
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
@@ -353,10 +356,11 @@ drag_top_margin = 0.0
 drag_right_margin = 0.0
 drag_bottom_margin = 0.0
 script = ExtResource("7_fjrip")
-player = NodePath("..")
+player = NodePath("../..")
 
 [node name="CoyoteJumpTimer" type="Timer" parent="." unique_id=2071971645]
 wait_time = 0.2
+one_shot = true
 
 [node name="JumpBufferTimer" type="Timer" parent="." unique_id=1143686143]
 wait_time = 0.12
@@ -367,44 +371,36 @@ one_shot = true
 [node name="LeftCorner_HeadNudge" type="RayCast2D" parent="HeadNudgeRaycasts" unique_id=248515358]
 position = Vector2(-3, -20)
 target_position = Vector2(0, -3)
-hit_from_inside = true
 
 [node name="Left_HeadNudge" type="RayCast2D" parent="HeadNudgeRaycasts" unique_id=661184353]
 position = Vector2(-2, -20)
 target_position = Vector2(0, -3)
-hit_from_inside = true
 
 [node name="Right_HeadNudge" type="RayCast2D" parent="HeadNudgeRaycasts" unique_id=998570901]
 position = Vector2(2, -20)
 target_position = Vector2(0, -3)
-hit_from_inside = true
 
 [node name="RightCorner_HeadNudge" type="RayCast2D" parent="HeadNudgeRaycasts" unique_id=1793372364]
 position = Vector2(3, -20)
 target_position = Vector2(0, -3)
-hit_from_inside = true
 
 [node name="LedgeHopRaycasts" type="Node2D" parent="." unique_id=748494164]
 
 [node name="RightBottom_LedgeHop" type="RayCast2D" parent="LedgeHopRaycasts" unique_id=1931785621]
 position = Vector2(3, -2)
 target_position = Vector2(2, 0)
-hit_from_inside = true
 
 [node name="RightTop_LedgeHop" type="RayCast2D" parent="LedgeHopRaycasts" unique_id=926501693]
 position = Vector2(3, -8)
 target_position = Vector2(2, 0)
-hit_from_inside = true
 
 [node name="LeftTop_LedgeHop" type="RayCast2D" parent="LedgeHopRaycasts" unique_id=1098965747]
 position = Vector2(-3, -8)
 target_position = Vector2(-2, 0)
-hit_from_inside = true
 
 [node name="LeftBottom_LedgeHop" type="RayCast2D" parent="LedgeHopRaycasts" unique_id=1723217404]
 position = Vector2(-3, -2)
 target_position = Vector2(-2, 0)
-hit_from_inside = true
 
 [node name="wall_contact_coyote_timer" type="Timer" parent="." unique_id=1638944060]
 wait_time = 0.05

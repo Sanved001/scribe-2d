@@ -2,7 +2,7 @@ extends Node2D
 @export var animation_player:AnimationPlayer
 @export var player_press:bool = true
 @export var entity_press:bool = true
-
+@export var stay_pressed:bool = true
 
 
 signal pressed(value:bool)
@@ -19,7 +19,7 @@ func Change_Animation():
 			if OS.is_debug_build():
 				print("DEBUG: Pressure plate: ", self, " is Pressed")
 	elif not objets_in_area.size() > 0:
-		if is_pressed:
+		if is_pressed and not stay_pressed:
 			is_pressed = false
 			animation_player.play("not_pressed")
 			pressed.emit(false)
@@ -36,16 +36,17 @@ func _process(delta: float) -> void:
 
 
 
-
-func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("player"):
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
 		if player_press == true:
-			objets_in_area.append(area)
+			objets_in_area.append(body)
 			Change_Animation()
+			
 	elif entity_press:
-		objets_in_area.append(area)
+		objets_in_area.append(body)
 		Change_Animation()
 
-func _on_area_2d_area_exited(area: Area2D) -> void:
-	objets_in_area.erase(area)
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	objets_in_area.erase(body)
 	Change_Animation()

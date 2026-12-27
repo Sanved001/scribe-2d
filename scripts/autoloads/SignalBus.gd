@@ -17,3 +17,12 @@ signal Respawn(hard_respawn:bool)
 signal Respawn_Object(my_object:Node2D, hard_respawn:bool)
 signal Set_Last_Checkpoint(checkpoint:Node2D)
 signal Force_Object_Drop(node:Node2D)
+
+# Camera 
+signal Camera_Focus_Target_Add(object:Node2D)
+signal Add_Active_CameraZone(object:Area2D)
+signal Remove_Active_CameraZone(object:Area2D)
+
+# DEBUG
+signal EnableDebugCrosshair(value:bool)
+signal ShowFPS(value:bool)

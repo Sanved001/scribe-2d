@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bl7td4iwpknst"]
+
+[ext_resource type="Script" uid="uid://c6f2uthfwmbkj" path="res://scenes/GUI/debug_menu.gd" id="1_hu4fe"]
+
+[node name="DebugMenu" type="CanvasLayer" unique_id=1572956477 node_paths=PackedStringArray("FPS_counter")]
+script = ExtResource("1_hu4fe")
+FPS_counter = NodePath("VBoxContainer/HBoxContainer/FPSCounter")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=466564905]
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=334565502]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1035045196]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="PreFPSVSeperator" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=882230547]
+layout_mode = 2
+
+[node name="FPSCounter" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=1806876856]
+layout_mode = 2
+text = "FPS:"
+
+[node name="FPSVSeperator" type="VSeparator" parent="VBoxContainer/HBoxContainer" unique_id=1761907200]
+layout_mode = 2

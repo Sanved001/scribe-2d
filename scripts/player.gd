@@ -53,7 +53,7 @@ var coyote_time_activated:bool = false
 var look_direction:int = 1
 
 const SPEED = 200.0
-const JUMP_VELOCITY = -450.0
+const JUMP_VELOCITY = -350.0
 const DASH_SPEED = 400.0
 const FRICTION = 25
 const ACCELERATION = 20
@@ -74,6 +74,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	
 	if (is_on_floor() or is_on_wall()):
 		last_animation_direction = 0.0
 		if not player_is_dashing:
@@ -118,11 +119,10 @@ func _physics_process(delta: float) -> void:
 		
 		if Input.is_action_just_pressed("jump"):
 			# If player jumped while holding an object LET IT GO!
-			if Input.is_action_just_pressed("jump"):
-				if player_is_holding_objects.size() > 0:
-					var released_object = player_is_holding_objects[0]
-					player_is_holding_objects.erase(released_object)
-					SignalBus.Player_Interact_Movable_Object.emit(released_object, self, false)
+			if player_is_holding_objects.size() > 0:
+				var released_object = player_is_holding_objects[0]
+				player_is_holding_objects.erase(released_object)
+				SignalBus.Player_Interact_Movable_Object.emit(released_object, self, false)
 				
 			if jump_buffer_timer.is_stopped():
 				jump_buffer_timer.start()
@@ -269,7 +269,8 @@ func _physics_process(delta: float) -> void:
 						print("DEBG: Objects in Interaction Zone: %s " % Objects_In_Interaction_Zone.size())
 					
 				Interaction_Cooldown_Start(0.1)
-		
+	
+	
 	if not block_weapon_input:
 		if Input.is_action_just_pressed("attack"):
 			if (last_direction > 0):
@@ -298,15 +299,15 @@ func _physics_process(delta: float) -> void:
 		
 	
 	
-
-	if Input.is_action_just_pressed("debug"):
-		pass
-		#SignalBus.ChangeCurrentScene.emit("res://scenes/Levels/level_0_boss.tscn", "change level", true)
-		#SignalBus.Stop_Saw_Blade.emit($"../SawBlade", true, false)
-	
 	
 	# limit max Y Downward velocity
 	velocity.y = min(velocity.y, 600)
+	
+	# DEBUG ZONE
+	#Log.write("Coyote jump time: %s" % coyote_jump_timer.time_left, self)
+	
+		#SignalBus.ChangeCurrentScene.emit("res://scenes/Levels/level_0_boss.tscn", "change level", true)
+		#SignalBus.Stop_Saw_Blade.emit($"../SawBlade", true, false)
 	
 	#Log.write("Velocity: %s" % velocity, self)
 	playanimation("", last_animation_direction)
@@ -600,7 +601,7 @@ func is_dialog_ui_busy(value:bool):
 
 
 func is_dialog_ui_busy_reset_timer():
-		await get_tree().create_timer(0.01).timeout
+		await get_tree().create_timer(0.1).timeout
 		dialog_ui_is_busy = false
 		
 
