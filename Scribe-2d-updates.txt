@@ -224,6 +224,9 @@ Removed the drawing code from player camera
 Upgraded Project to 4.8
 Added CameraWaypoints
 Progress on CameraWaypoints
+Progress on CameraWaypoints
 
 # Current Commit:
-Progress on CameraWaypoints
+Changed the Camera Logic
+Added A secret room
+Gave up on camera
