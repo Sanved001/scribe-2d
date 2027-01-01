@@ -225,8 +225,9 @@ Upgraded Project to 4.8
 Added CameraWaypoints
 Progress on CameraWaypoints
 Progress on CameraWaypoints
-
-# Current Commit:
 Changed the Camera Logic
 Added A secret room
 Gave up on camera
+
+# Current Commit:
+secret room!
